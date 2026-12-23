@@ -18,7 +18,7 @@ npm run check       # lint + typecheck + test + build, in that order
 ```
 
 Run `npm run check` (lint, typecheck, `npm test`, build) before every commit. CI (`.github/workflows/node.js.yml`)
-runs those on Node 22 and 24, plus a Playwright smoke job.
+runs those on Node 22 and 24, plus an `e2e` job (Playwright, signed out and signed in).
 
 ## Tests
 
@@ -38,6 +38,12 @@ runs those on Node 22 and 24, plus a Playwright smoke job.
 
   Cloud sessions have a preinstalled Chromium that doesn't match the pinned Playwright, hence
   `PW_CHROMIUM_PATH`. Don't run `playwright install` there.
+- Signed-in tests (`e2e/signed-in.spec.ts`) sign in, save an edit, and go through `/oauth/consent` as
+  an app would. `npm run test:e2e:signed-in` needs Docker: it starts a throwaway local Supabase
+  (`e2e/supabase/`, using the real migrations and seed), builds against it, and stops it after. In cloud
+  sessions start `dockerd` first and set `PW_CHROMIUM_PATH`. CI runs them in the `e2e` job.
+- A migration that relies on something Supabase set up on the live project needs a stand-in in
+  `e2e/supabase/roles.sql`.
 
 ## Next.js 16 specifics
 

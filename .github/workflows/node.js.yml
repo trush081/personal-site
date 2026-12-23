@@ -44,7 +44,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       # Unreachable on purpose: the site falls back to src/data and everyone is signed out.
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
@@ -61,3 +61,7 @@ jobs:
     - run: npm run build
     - name: Smoke tests
       run: npm run test:e2e
+    # In this job, not a new one, so the ruleset's required "e2e" check covers it.
+    # Replaces the env above with a local Supabase started in Docker; needs no secrets.
+    - name: Signed-in tests
+      run: npm run test:e2e:signed-in

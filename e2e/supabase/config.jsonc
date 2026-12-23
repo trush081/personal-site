@@ -1,0 +1,27 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Throwaway local database for e2e/signed-in.spec.ts, started by e2e/signed-in.sh.
+  // It lives here, not in /supabase, so that no tool can mistake it for the live project's settings.
+  "project_id": "personal-site-e2e",
+
+  "api": { "port": 55321 },
+
+  "db": {
+    "port": 55322,
+    "shadow_port": 55320,
+    "major_version": 17,
+    "seed": { "enabled": true, "sql_paths": ["../../supabase/seed.sql"] }
+  },
+
+  "auth": {
+    // Where the site runs during the tests (PORT in playwright.config.ts).
+    "site_url": "http://localhost:3100",
+    // ID tokens need an asymmetric key. signed-in.sh generates one; it is never committed.
+    "signing_keys_path": "./signing_keys.json",
+    // Same settings as the live project (docs/sign-in-with-trenton.md).
+    "oauth_server": {
+      "enabled": true,
+      "authorization_url_path": "/oauth/consent"
+    }
+  }
+}
