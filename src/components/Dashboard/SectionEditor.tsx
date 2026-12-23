@@ -23,7 +23,7 @@ const toItem = (section: Section, raw: unknown): Item => Object.fromEntries(
 );
 
 const emptyItem = (section: Section): Item => toItem(section, {
-  ...(section.key === 'stats' ? { kind: 'text' } : {}),
+  ...(section.key === 'stat-tiles' ? { kind: 'text' } : {}),
   ...(section.key === 'contact' ? { icon: 'github' } : {}),
 });
 
@@ -63,7 +63,7 @@ const FieldInput = ({ field, value, onChange }: { field: Field; value: string; o
   const id = `${field.name}-${field.label}`;
   switch (field.type) {
     case 'textarea':
-      return <textarea id={id} value={value} maxLength={field.maxLength} rows={field.name === 'markdown' ? 28 : 5} onChange={(e) => onChange(e.target.value)} />;
+      return <textarea id={id} value={value} maxLength={field.maxLength} rows={field.name === 'markdown' ? 10 : 5} onChange={(e) => onChange(e.target.value)} />;
     case 'strings':
       return <textarea id={id} value={value} rows={5} onChange={(e) => onChange(e.target.value)} />;
     case 'select':

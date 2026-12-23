@@ -7,25 +7,34 @@ interface MainProps {
   title: string;
   intro?: ReactNode;
   id?: string;
+  aside?: ReactNode; // beside the title, e.g. a photo
+  fullWidth?: boolean; // the children are edge-to-edge bands with their own containers
   children?: ReactNode;
 }
 
 // Shell for the inner pages: dark title band, then plain white content.
-const Main = ({ title, intro, id, children }: MainProps) => (
+const Main = ({
+  title, intro, id, aside, fullWidth = false, children,
+}: MainProps) => (
   <>
     <Navigation />
     <main className="page" id={id}>
       <header className="page-header">
         <div className="container">
-          <h1>{title}</h1>
-          {intro}
+          <div>
+            <h1>{title}</h1>
+            {intro}
+          </div>
+          {aside}
         </div>
       </header>
-      <div className="page-body">
-        <div className="container">
-          {children}
+      {fullWidth ? children : (
+        <div className="page-body">
+          <div className="container">
+            {children}
+          </div>
         </div>
-      </div>
+      )}
     </main>
     <Footer />
   </>

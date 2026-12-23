@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { aboutIntro, hobbies, places } from '@/data/about';
+import contactPage from '@/data/contact-page';
 import home from '@/data/home';
+import stats from '@/data/stats';
 import { getSection, sanitizeSection } from './sections';
 
 const section = (key: string) => {
@@ -39,12 +42,12 @@ describe('sanitizeSection', () => {
   it('enforces required fields, numbers and select options', () => {
     expect(() => sanitizeSection(section('degrees'), [{ degree: 'BS', school: '' , year: '2020' }])).toThrow(/School is required/);
     expect(() => sanitizeSection(section('degrees'), [{ degree: 'BS', school: 'U', year: 'soon' }])).toThrow(/must be a number/);
-    expect(() => sanitizeSection(section('stats'), [{ label: 'X', kind: 'script' }])).toThrow(/invalid option/);
+    expect(() => sanitizeSection(section('stat-tiles'), [{ label: 'X', kind: 'script' }])).toThrow(/invalid option/);
   });
 
   it('rejects the wrong container type and oversized lists', () => {
     expect(() => sanitizeSection(section('skills'), { title: 'X' })).toThrow(/Expected a list/);
-    expect(() => sanitizeSection(section('about'), ['x'])).toThrow(/Invalid item/);
+    expect(() => sanitizeSection(section('about-intro'), ['x'])).toThrow(/Invalid item/);
     expect(() => sanitizeSection(section('courses'), Array(101).fill({}))).toThrow(/Too many items/);
   });
 
@@ -59,12 +62,25 @@ describe('sanitizeSection', () => {
   });
 
   it('drops fields that are not in the schema', () => {
-    const about = sanitizeSection(section('about'), { markdown: '# Hi', role: 'owner' });
+    const about = sanitizeSection(section('about-intro'), { markdown: '# Hi', role: 'owner' });
     expect(about).toEqual({ markdown: '# Hi' });
   });
 
   it('defaults stat kind and generates stable keys', () => {
-    const stats = sanitizeSection(section('stats'), [{ label: 'Current City' }]) as Record<string, unknown>[];
+    const stats = sanitizeSection(section('stat-tiles'), [{ label: 'Current City' }]) as Record<string, unknown>[];
     expect(stats[0]).toMatchObject({ kind: 'text', key: 'current-city-0' });
+  });
+
+  it('accepts the default About, Stats and Contact content', () => {
+    expect(sanitizeSection(section('about-intro'), aboutIntro)).toEqual(aboutIntro);
+    expect(sanitizeSection(section('places'), places)).toEqual(places);
+    expect(sanitizeSection(section('hobbies'), hobbies)).toEqual(hobbies);
+    expect(sanitizeSection(section('contact-page'), contactPage)).toEqual(contactPage);
+    expect(() => sanitizeSection(section('stat-tiles'), stats)).not.toThrow();
+  });
+
+  it('needs a real date for a years-since stat', () => {
+    expect(() => sanitizeSection(section('stat-tiles'), [{ label: 'Years', kind: 'years-since', value: 'January 2022' }]))
+      .toThrow('Years: the value must be a date like 2022-01-31');
   });
 });

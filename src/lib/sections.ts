@@ -1,4 +1,6 @@
 import { iconNames } from '@/components/Contact/icons';
+import { isUsername, liveKinds } from '@/lib/live-stats';
+import { isDate } from '@/lib/years';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'url' | 'strings' | 'tags' | 'select' | 'image';
 
@@ -43,12 +45,35 @@ const sections: Section[] = [
     ],
   },
   {
-    key: 'about',
-    title: 'About',
-    description: 'The About Me page. Supports Markdown (# headings, - lists, [links](https://...)).',
+    key: 'about-intro',
+    title: 'About: intro',
+    description: 'The text next to the photo on the About page. Supports Markdown ([links](https://...)).',
     kind: 'object',
     fields: [
-      { name: 'markdown', label: 'Content (Markdown)', type: 'textarea', required: true },
+      { name: 'markdown', label: 'Intro (Markdown)', type: 'textarea', required: true, maxLength: 600 },
+    ],
+  },
+  {
+    key: 'places',
+    title: 'About: places',
+    description: 'The route of places lived on the About page, in the order they happened.',
+    kind: 'list',
+    itemLabel: 'place',
+    fields: [
+      { name: 'place', label: 'Place', type: 'text', required: true, maxLength: 24 },
+      { name: 'note', label: 'Note', type: 'text', maxLength: 60 },
+    ],
+  },
+  {
+    key: 'hobbies',
+    title: 'About: hobbies',
+    description: 'The hobbies on the About page.',
+    kind: 'list',
+    itemLabel: 'title',
+    fields: [
+      { name: 'title', label: 'Hobby', type: 'text', required: true, maxLength: 30 },
+      { name: 'text', label: 'Short description', type: 'text', maxLength: 100 },
+      { name: 'link', label: 'Link (/page or https://)', type: 'url' },
     ],
   },
   {
@@ -130,16 +155,27 @@ const sections: Section[] = [
     ],
   },
   {
-    key: 'stats',
+    key: 'contact-page',
+    title: 'Contact page',
+    description: 'The words at the top of the Contact page. The links are under Contact links.',
+    kind: 'object',
+    fields: [
+      { name: 'heading', label: 'Heading', type: 'text', required: true, maxLength: 40 },
+      { name: 'text', label: 'Text', type: 'text', maxLength: 120 },
+    ],
+  },
+  {
+    key: 'stat-tiles',
     title: 'Stats',
-    description: 'The table on the Stats page. "age" shows a live-ticking age.',
+    description: 'The tiles on the Stats page. "age" shows a live-ticking age; "years-since" counts full years from a date; "github-commits" and "chess-rapid" update by themselves and hide if the other site is down.',
     kind: 'list',
     itemLabel: 'label',
     fields: [
-      { name: 'label', label: 'Label', type: 'text', required: true },
-      { name: 'value', label: 'Value', type: 'text' },
+      { name: 'label', label: 'Label', type: 'text', required: true, maxLength: 40 },
+      { name: 'value', label: 'Value (a date like 2022-01-31 for years-since, a username for GitHub and chess)', type: 'text', maxLength: 40 },
+      { name: 'note', label: 'Note', type: 'text', maxLength: 60 },
       { name: 'link', label: 'Link', type: 'url' },
-      { name: 'kind', label: 'Type', type: 'select', options: ['text', 'age'] },
+      { name: 'kind', label: 'Type', type: 'select', options: ['text', 'age', 'years-since', ...liveKinds] },
     ],
   },
 ];
@@ -213,7 +249,15 @@ const sanitizeItem = (section: Section, raw: unknown): Json => {
     out[field.name] = value;
   });
 
-  if (section.key === 'stats' && !out.kind) out.kind = 'text';
+  if (section.key === 'stat-tiles') {
+    if (!out.kind) out.kind = 'text';
+    if (out.kind === 'years-since' && !isDate(String(out.value))) {
+      throw new Error(`${out.label}: the value must be a date like 2022-01-31`);
+    }
+    if (liveKinds.includes(String(out.kind)) && !isUsername(String(out.value))) {
+      throw new Error(`${out.label}: the value must be a username`);
+    }
+  }
   return out;
 };
 
@@ -225,7 +269,7 @@ export const sanitizeSection = (section: Section, raw: unknown): unknown => {
   const items = raw.map((item) => sanitizeItem(section, item));
 
   // Stats are keyed for React lists; generate a stable key from the label.
-  if (section.key === 'stats') {
+  if (section.key === 'stat-tiles') {
     items.forEach((item, i) => {
       item.key = `${String(item.label).toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${i}`;
     });
