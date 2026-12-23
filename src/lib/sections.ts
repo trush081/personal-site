@@ -100,7 +100,7 @@ const sections: Section[] = [
   {
     key: 'contact',
     title: 'Contact links',
-    description: 'Icons shown in the sidebar footer and on the Contact page.',
+    description: 'Shown in the footer and on the Contact page.',
     kind: 'list',
     itemLabel: 'label',
     fields: [

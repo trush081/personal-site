@@ -1,0 +1,148 @@
+:root {
+  --ink: #1b1d1c;
+  --ink-raised: #292c2a;
+  --ink-line: #4a504c;
+  --paper: #ffffff;
+  --paper-line: #d9dcd8;
+  --muted: #555c57;
+  --on-ink: #f2f5f3;
+  --on-ink-muted: #c9d0cb;
+  --cream: #fff4e3;
+  --coral: #ff7048;
+  --error: #b3261e;
+  --ok: #1d6b3a;
+
+  // Focus ring; dark surfaces override it so it always stands out.
+  --focus: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  // Phones otherwise enlarge text on their own in landscape.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-space-grotesk), Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-color: var(--coral);
+    text-decoration-thickness: 3px;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+code {
+  background: #eef0ed;
+  border-radius: 4px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  padding: 0.1em 0.35em;
+}
+
+// FontAwesome v7 makes icons fixed-width by default; keep the natural widths.
+.svg-inline--fa {
+  --fa-width: auto;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0 clamp(1.5rem, 4.4vw, 3.5rem);
+}
+
+// The bolt holes of a climbing wall. Text sitting on it gets the wall's own color as its
+// background, so no hole ever shows through the letters.
+.wall {
+  --wall: var(--ink);
+  --hole: #2b2f2c;
+  --focus: var(--cream);
+
+  background: var(--wall) radial-gradient(circle, var(--hole) 3px, transparent 3.5px) center top / 80px 80px;
+  color: var(--on-ink);
+}
+
+.wall-coral {
+  --wall: var(--coral);
+  --hole: #e45a33;
+  --focus: var(--ink);
+
+  color: var(--ink);
+}
+
+.rope {
+  fill: none;
+  stroke: var(--cream);
+  stroke-dasharray: 1 15;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.rope-dim {
+  stroke: #8b938d;
+}
+
+@media (max-width: 40rem) {
+  .wall {
+    background-size: 65px 65px;
+  }
+}

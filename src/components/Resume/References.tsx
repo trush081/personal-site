@@ -1,14 +1,10 @@
 import Link from 'next/link';
 
 const References = () => (
-  <div className="references">
-    <div className="link-to" id="references" />
-    <div className="title">
-      <Link href="/contact">
-        <h3>Further information is available upon request</h3>
-      </Link>
-    </div>
-  </div>
+  <section id="references">
+    <h2>References</h2>
+    <p><Link href="/contact">Further information is available upon request</Link></p>
+  </section>
 );
 
 export default References;

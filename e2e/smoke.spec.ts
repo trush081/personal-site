@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', heading: 'About this site' },
+  { path: '/', heading: 'Automating stuff with AI.' },
   { path: '/about', heading: 'About Me' },
   { path: '/resume', heading: 'Resume' },
   { path: '/projects', heading: 'Projects' },
@@ -17,7 +17,7 @@ for (const { path, heading } of pages) {
 
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

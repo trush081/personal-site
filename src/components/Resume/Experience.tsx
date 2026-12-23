@@ -1,19 +1,19 @@
-import Job from './Experience/Job';
+import Row from './Row';
 import type { Position } from '@/data/resume/positions';
 
 const Experience = ({ data = [] }: { data?: Position[] }) => (
-  <div className="experience">
-    <div className="link-to" id="experience" />
-    <div className="title">
-      <h3>Experience</h3>
-    </div>
+  <section id="experience">
+    <h2>Experience</h2>
     {data.map((job) => (
-      <Job
-        data={job}
-        key={`${job.company}-${job.daterange}`}
-      />
+      <Row key={`${job.company}-${job.daterange}`} label={job.daterange}>
+        <h3>{job.position}</h3>
+        <p>{job.link ? <a href={job.link}>{job.company}</a> : job.company}</p>
+        <ul>
+          {job.points.map((point) => <li key={point}>{point}</li>)}
+        </ul>
+      </Row>
     ))}
-  </div>
+  </section>
 );
 
 export default Experience;
