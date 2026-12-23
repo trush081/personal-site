@@ -100,6 +100,13 @@ and PR. There is no deploy workflow in GitHub Actions; don't add one (it would d
 - Read-only by default: don't change env vars, domains, or promote/roll back without the owner
   asking.
 
+## Dependency updates
+
+- Dependabot opens one grouped npm PR a week (minor and patch). `.github/workflows/dependabot-auto-merge.yml`
+  merges it, and so deploys it, once the required checks pass. Major updates wait for the owner.
+- The only gate is the "Main" ruleset's required checks: `build (22.x)`, `build (24.x)`, `e2e`. If you
+  rename or add a CI job, the owner has to update that ruleset to match.
+
 ## Style
 
 - Path alias `@/*` → `src/*`. Arrow-function components, 2-space indent, single quotes, semicolons.
