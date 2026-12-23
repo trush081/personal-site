@@ -15,7 +15,8 @@ const Age = () => {
     return () => clearInterval(timer);
   }, []);
 
-  return <>{age}</>;
+  // Starts blank, since the server's clock would not match; the space keeps the line's height.
+  return <>{age ?? '\u00a0'}</>;
 };
 
 export default Age;

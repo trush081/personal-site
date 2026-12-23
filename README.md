@@ -21,7 +21,7 @@ docs/           # setup guides
 
 ## Content and accounts
 
-Site content (homepage, About, resume, skills, projects, contact links, stats) lives in Supabase and is edited
+Site content (homepage, About, resume, skills, projects, contact, stats) lives in Supabase and is edited
 at **/dashboard** by admins and owners. The files in `src/data/` are only a fallback if the database
 can't be reached. Dashboard edits aren't copied back into `src/data/`, so the fallback may be older
 than the live site.

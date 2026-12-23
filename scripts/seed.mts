@@ -1,20 +1,31 @@
 // Generates supabase/seed.sql from the content checked in under src/data.
 // Usage: node scripts/seed.mts
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
+import { aboutIntro, hobbies, places } from '../src/data/about.ts';
 import contact from '../src/data/contact.ts';
+import contactPage from '../src/data/contact-page.ts';
 import home from '../src/data/home.ts';
 import projects from '../src/data/projects.ts';
 import courses from '../src/data/resume/courses.ts';
 import degrees from '../src/data/resume/degrees.ts';
 import positions from '../src/data/resume/positions.ts';
 import { skills } from '../src/data/resume/skills.ts';
-import stats from '../src/data/stats/personal.ts';
-
-const about = { markdown: readFileSync('src/data/about.md', 'utf8') };
+import stats from '../src/data/stats.ts';
 
 const sections: Record<string, unknown> = {
-  home, about, positions, degrees, courses, skills, projects, contact, stats,
+  home,
+  'about-intro': aboutIntro,
+  places,
+  hobbies,
+  positions,
+  degrees,
+  courses,
+  skills,
+  projects,
+  contact,
+  'contact-page': contactPage,
+  'stat-tiles': stats,
 };
 
 const rows = Object.entries(sections).map(([key, data]) => (

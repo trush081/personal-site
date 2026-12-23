@@ -28,7 +28,7 @@ test('unknown pages return 404', async ({ page }) => {
 });
 
 test.describe('signed out', () => {
-  for (const path of ['/dashboard', '/dashboard/manage/users', '/dashboard/content/about']) {
+  for (const path of ['/dashboard', '/dashboard/manage/users', '/dashboard/content/about-intro']) {
     test(`${path} redirects to login`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(path)}$`));
@@ -51,4 +51,11 @@ for (const path of ['/', '/login', '/oauth/consent?authorization_id=abc12345']) 
 test('legacy /admin URLs redirect', async ({ page }) => {
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/login\?next=%2Fdashboard$/);
+});
+
+test('the stats age ticks and the contact email is a link', async ({ page }) => {
+  await page.goto('/stats');
+  await expect(page.getByText(/^\d{2}\.\d{11}$/)).toBeVisible();
+  await page.goto('/contact');
+  await expect(page.getByRole('main').getByRole('link', { name: 'trush081@gmail.com' })).toHaveAttribute('href', 'mailto:trush081@gmail.com');
 });
