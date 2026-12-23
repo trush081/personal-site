@@ -9,14 +9,31 @@ export interface Position {
 const positions: Position[] = [
   {
     company: 'Papa Johns',
+    position: 'Technical Delivery Manager',
+    link: 'https://www.papajohns.com/',
+    daterange: 'June 2026 - Present',
+    points: [
+      "Lead the engineering team that builds and maintains Papa Johns' delivery software",
+      'Automated manual reporting and operations workflows with AI',
+    ],
+  },
+  {
+    company: 'Designs in Stone',
+    position: 'Operations Technology Specialist',
+    link: 'https://www.designsinstonetops.com/',
+    daterange: 'September 2025 - June 2026',
+    points: [
+      'Helped modernize the technology at a small business so they could move faster and stay more organized',
+    ],
+  },
+  {
+    company: 'Papa Johns',
     position: 'Engineer',
     link: 'https://www.papajohns.com/',
-    daterange: 'January 2023 - Present',
+    daterange: 'January 2023 - September 2025',
     points: [
-      'Worked in an Agile development environment while also continuing to improve development processes',
       'Designed and coded scalable software solutions using Spring Boot and Google Cloud Platform',
-      'Maintained product quality through unit and functionality tests (this could also be expanded to basic QA testing)',
-      'Helped to guide and work with my other team members and product team to design and create solutions',
+      'Helped to guide and work with my team members and product team to design and create solutions',
     ],
   },
   {
@@ -25,10 +42,8 @@ const positions: Position[] = [
     link: 'https://www.brooksource.com/',
     daterange: 'January 2022 - January 2023',
     points: [
-      'Worked in an Agile development environment while also continuing to improve development processes',
-      'Designed and coded scalable software solutions using Spring Boot and Google Cloud Platform',
-      'Maintained product quality through unit and functionality tests (this could also be expanded to basic QA testing)',
       'Worked directly with principal and senior engineers who promoted career-lasting standards and ideals',
+      'Maintained product quality through unit and functionality tests',
     ],
   },
   {
@@ -37,18 +52,7 @@ const positions: Position[] = [
     link: 'https://www.designsinstonetops.com/',
     daterange: 'August 2021 - December 2021',
     points: [
-      'Worked with AutoCAD Software to design granite countertops to fit customer needs',
-      'As a side, worked to experiment with different Agile processes and tools(Jira) with other co-workers',
-    ],
-  },
-  {
-    company: 'Golf Headquarters',
-    position: 'Employee (primary dealt with sales)',
-    link: '',
-    daterange: 'May 2021 - July 2021',
-    points: [
-      'Summer job during covid-19 that helped me to build sales and people skills amongst customers',
-      'Helped customers at checkout and with various questions relating to golf products, played an active role in fitting customers to golf club sets',
+      'Worked with AutoCAD to design granite countertops to fit customer needs',
     ],
   },
 ];

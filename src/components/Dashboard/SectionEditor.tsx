@@ -23,7 +23,6 @@ const toItem = (section: Section, raw: unknown): Item => Object.fromEntries(
 );
 
 const emptyItem = (section: Section): Item => toItem(section, {
-  ...(section.key === 'skills' ? { competency: 3 } : {}),
   ...(section.key === 'stats' ? { kind: 'text' } : {}),
   ...(section.key === 'contact' ? { icon: 'github' } : {}),
 });

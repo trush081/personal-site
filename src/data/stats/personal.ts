@@ -23,12 +23,7 @@ const data: Stat[] = [
   {
     key: 'location',
     label: 'Current city',
-    value: 'Richardson, TX',
-  },
-  {
-    key: 'boulders',
-    label: 'Boulders climbed this year',
-    value: '215',
+    value: 'Louisville, KY',
   },
 ];
 
