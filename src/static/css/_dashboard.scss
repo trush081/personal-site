@@ -254,6 +254,10 @@
 }
 
 // Content editor
+.dashboard-item > h3 {
+  margin: 2rem 0 0.75rem;
+}
+
 .dashboard-item {
   border: 2px solid var(--paper-line);
   border-radius: 18px;

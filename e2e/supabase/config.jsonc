@@ -4,11 +4,13 @@
   // It lives here, not in /supabase, so that no tool can mistake it for the live project's settings.
   "project_id": "personal-site-e2e",
 
-  "api": { "port": 55321 },
+  // Ports below 32768: Linux hands out higher ones to outgoing connections, so on a busy CI
+  // machine they can already be taken when the database starts.
+  "api": { "port": 25321 },
 
   "db": {
-    "port": 55322,
-    "shadow_port": 55320,
+    "port": 25322,
+    "shadow_port": 25320,
     "major_version": 17,
     "seed": { "enabled": true, "sql_paths": ["../../supabase/seed.sql"] }
   },

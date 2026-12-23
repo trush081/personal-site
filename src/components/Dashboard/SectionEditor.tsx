@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { Fragment, useState, useTransition } from 'react';
 
 import { saveSection } from '@/lib/actions/content';
 import createClient from '@/lib/supabase/client';
@@ -63,7 +63,7 @@ const FieldInput = ({ field, value, onChange }: { field: Field; value: string; o
   const id = `${field.name}-${field.label}`;
   switch (field.type) {
     case 'textarea':
-      return <textarea id={id} value={value} rows={field.name === 'markdown' ? 28 : 5} onChange={(e) => onChange(e.target.value)} />;
+      return <textarea id={id} value={value} maxLength={field.maxLength} rows={field.name === 'markdown' ? 28 : 5} onChange={(e) => onChange(e.target.value)} />;
     case 'strings':
       return <textarea id={id} value={value} rows={5} onChange={(e) => onChange(e.target.value)} />;
     case 'select':
@@ -77,7 +77,7 @@ const FieldInput = ({ field, value, onChange }: { field: Field; value: string; o
     case 'number':
       return <input id={id} type="number" step="any" value={value} onChange={(e) => onChange(e.target.value)} />;
     default:
-      return <input id={id} type="text" value={value} onChange={(e) => onChange(e.target.value)} />;
+      return <input id={id} type="text" value={value} maxLength={field.maxLength} onChange={(e) => onChange(e.target.value)} />;
   }
 };
 
@@ -123,11 +123,14 @@ const SectionEditor = ({ section, initial }: { section: Section; initial: unknow
           {isList && (
             <legend>{item[section.itemLabel ?? ''] || `New ${section.title.toLowerCase()} item`}</legend>
           )}
-          {section.fields.map((field) => (
-            <div key={field.name} className="dashboard-field">
-              <label htmlFor={`${field.name}-${field.label}`}>{field.label}{field.required ? ' *' : ''}</label>
-              <FieldInput field={field} value={item[field.name]} onChange={(v) => update(index, field.name, v)} />
-            </div>
+          {section.fields.map((field, i) => (
+            <Fragment key={field.name}>
+              {field.group && field.group !== section.fields[i - 1]?.group && <h3>{field.group}</h3>}
+              <div className="dashboard-field">
+                <label htmlFor={`${field.name}-${field.label}`}>{field.label}{field.required ? ' *' : ''}</label>
+                <FieldInput field={field} value={item[field.name]} onChange={(v) => update(index, field.name, v)} />
+              </div>
+            </Fragment>
           ))}
           {isList && (
             <div className="dashboard-item-actions">

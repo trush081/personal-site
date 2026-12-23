@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import home from '@/data/home';
 import { getSection, sanitizeSection } from './sections';
 
 const section = (key: string) => {
@@ -49,6 +50,12 @@ describe('sanitizeSection', () => {
 
   it('accepts a project without an image or date', () => {
     expect(() => sanitizeSection(section('projects'), [{ title: 'X', desc: 'y' }])).not.toThrow();
+  });
+
+  it('accepts the default homepage and limits text that has to fit the map', () => {
+    expect(sanitizeSection(section('home'), home)).toEqual(home);
+    expect(() => sanitizeSection(section('home'), { ...home, card1Text: 'x'.repeat(81) }))
+      .toThrow('Card 1 description is too long (80 characters at most)');
   });
 
   it('drops fields that are not in the schema', () => {

@@ -8,11 +8,18 @@ import Footer from '@/components/Template/Footer';
 import Navigation from '@/components/Template/Navigation';
 import { careerSteps } from '@/lib/career';
 import { getContent } from '@/lib/content';
+import defaultHome, { type HomeContent } from '@/data/home';
 import defaultPositions from '@/data/resume/positions';
 
-export const metadata: Metadata = {
-  description: "Trenton Rush's personal website. Kentucky based University of Kentucky graduate.",
-  alternates: { canonical: '/' },
+const getHome = () => getContent<HomeContent>('home', defaultHome);
+
+// The headline doesn't repeat the name (it's in the menu), so search results get it here.
+export const generateMetadata = async (): Promise<Metadata> => {
+  const { headline, intro } = await getHome();
+  return {
+    description: `Trenton Rush, ${headline}. ${intro}`,
+    alternates: { canonical: '/' },
+  };
 };
 
 // Read by _home.scss to place an item on the wide-screen map.
@@ -21,7 +28,16 @@ const place = ({ x, y, width }: { x: number; y: number; width: number }) => (
 );
 
 const Index = async () => {
-  const positions = await getContent('positions', defaultPositions);
+  const [home, positions] = await Promise.all([
+    getHome(),
+    getContent('positions', defaultPositions),
+  ]);
+  const cards = [
+    { tag: home.card1Tag, title: home.card1Title, text: home.card1Text, link: home.card1Link },
+    { tag: home.card2Tag, title: home.card2Title, text: home.card2Text, link: home.card2Link },
+    { tag: home.card3Tag, title: home.card3Title, text: home.card3Text, link: home.card3Link },
+    { tag: home.card4Tag, title: home.card4Title, text: home.card4Text, link: home.card4Link },
+  ].map((card, i) => ({ ...card, node: nodes[i] }));
   const steps = careerSteps(positions, careerSlots.length);
   const slots = careerSlots.slice(careerSlots.length - steps.length);
 
@@ -31,21 +47,18 @@ const Index = async () => {
       <main className="home">
         <div className="home-stage">
           <svg className="home-map" aria-hidden="true" viewBox={`0 0 ${MAP.width} ${MAP.height}`}>
-            {nodes.map((n) => <path key={n.title} className={n.href ? 'rope' : 'rope rope-dim'} d={n.rope} />)}
+            {nodes.map((n) => <path key={n.rope} className="rope" d={n.rope} />)}
             {slots.map((s) => <path key={s.rope} className="rope" d={s.rope} />)}
             <HoldShape {...photoHold} />
-            {nodes.map((n) => <HoldShape key={n.title} {...n.hold} />)}
+            {nodes.map((n) => <HoldShape key={n.rope} {...n.hold} />)}
             {slots.map((s) => <HoldShape key={s.rope} {...s.hold} />)}
           </svg>
 
           <section className="home-hero wall">
             <div className="home-inner">
               <div className="home-intro">
-                <h1>Automating stuff with AI.</h1>
-                <p>
-                  Hi, I&apos;m Trenton. I lead the engineering team that builds and maintains delivery
-                  software for Papa Johns.
-                </p>
+                <h1>{home.headline}</h1>
+                <p>{home.intro}</p>
               </div>
               <div className="home-photo">
                 <svg className="home-photo-rope" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -56,17 +69,16 @@ const Index = async () => {
                 <img src="/images/me.jpg" alt="Trenton Rush" width={400} height={400} />
               </div>
               <ul className="home-nodes">
-                {nodes.map((n) => {
-                  const body = <><strong>{n.title}</strong><span>{n.description}</span></>;
-                  return (
-                    <li key={n.title} style={place(n.card)}>
-                      <HoldIcon {...n.hold} className="home-list-hold" />
-                      {n.href
-                        ? <Link href={n.href} className="home-card">{body}</Link>
-                        : <div className="home-card home-card-next">{body}</div>}
-                    </li>
-                  );
-                })}
+                {cards.map(({ tag, title, text, link, node }) => (
+                  <li key={node.rope} style={place(node.card)}>
+                    <HoldIcon {...node.hold} className="home-list-hold" />
+                    <Link href={link} className="home-card">
+                      <em>{tag}</em>
+                      <strong>{title}</strong>
+                      <span>{text}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </section>

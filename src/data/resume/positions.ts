@@ -13,8 +13,9 @@ const positions: Position[] = [
     link: 'https://www.evolutyz.com/',
     daterange: 'June 2026 - Present',
     points: [
-      "Lead the engineering team that builds and maintains Papa Johns' delivery software",
-      'Automated manual reporting and operations workflows with AI',
+      "Lead the engineering team that builds, maintains and modernizes Papa Johns' delivery software",
+      'Automated financial reporting and inventory tracking with AI',
+      'Building reusable AI skills that handle routine work without custom code',
     ],
   },
   {

@@ -119,6 +119,27 @@ test('an edit saved in the dashboard shows on the public site', async ({ page, b
   await visitor.close();
 });
 
+test('the homepage intro and cards can be edited in the dashboard', async ({ page, browser }) => {
+  await page.goto('/dashboard/content/home');
+  await signIn(page, owner);
+  await expect(page).toHaveURL(/\/dashboard\/content\/home$/);
+
+  const intro = `Test intro ${run}`;
+  const card = `Card ${run}`.slice(0, 24);
+  await page.getByLabel('Intro').fill(intro);
+  await page.getByLabel('Card 2 title').fill(card);
+  await page.getByLabel('Card 2 link').fill('/stats');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Saved. The site is updated.')).toBeVisible();
+
+  const visitor = await browser.newContext();
+  const visitorPage = await visitor.newPage();
+  await visitorPage.goto('/');
+  await expect(visitorPage.getByText(intro)).toBeVisible();
+  await expect(visitorPage.getByRole('link', { name: card })).toHaveAttribute('href', '/stats');
+  await visitor.close();
+});
+
 test('an account without the admin role cannot edit content', async ({ page }) => {
   await page.goto('/login');
   await signIn(page, member);

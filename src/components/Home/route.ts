@@ -6,47 +6,34 @@ import type { HoldProps } from '@/components/Climb/Hold';
 export const MAP = { width: 1280, height: 1220 };
 
 export interface HomeNode {
-  title: string;
-  description: string;
-  href?: string;
   card: { x: number; y: number; width: number };
   hold: HoldProps;
   rope: string;
 }
 
-export const photoHold: HoldProps = { x: 800, y: 330, kind: 'jug', color: 'coral', rotate: 6, scale: 2.35 };
+export const photoHold: HoldProps = { x: 730, y: 330, kind: 'jug', color: 'coral', rotate: 6, scale: 2.35 };
 
+// One per homepage card, in the order of the cards in src/data/home.ts.
 export const nodes: HomeNode[] = [
   {
-    title: 'Agenda',
-    description: 'A trip planner for traveling with other people',
-    href: 'https://agenda.trentonrush.com',
-    card: { x: 996, y: 40, width: 228 },
-    hold: { x: 956, y: 95, kind: 'sloper', color: 'coral', rotate: -12, scale: 0.75 },
-    rope: 'M800 330C800 170 860 100 956 95',
+    card: { x: 926, y: 40, width: 298 },
+    hold: { x: 886, y: 95, kind: 'sloper', color: 'coral', rotate: -12, scale: 0.75 },
+    rope: 'M730 330C730 170 790 100 886 95',
   },
   {
-    title: 'Automation',
-    description: 'Claude Code, Claude API, Google Antigravity',
-    href: '/resume#skills',
-    card: { x: 1014, y: 255, width: 210 },
-    hold: { x: 974, y: 314, kind: 'crimp', color: 'cream', rotate: -18, scale: 0.75 },
-    rope: 'M800 330C880 330 930 314 974 314',
+    card: { x: 944, y: 255, width: 280 },
+    hold: { x: 904, y: 314, kind: 'crimp', color: 'cream', rotate: -18, scale: 0.75 },
+    rope: 'M730 330C810 330 860 314 904 314',
   },
   {
-    title: 'About me',
-    description: 'Piano, chess, Arduino, and more books than I should',
-    href: '/about',
-    card: { x: 290, y: 542, width: 286 },
+    card: { x: 270, y: 542, width: 306 },
     hold: { x: 620, y: 595, kind: 'jug', color: 'cream', rotate: -8, scale: 0.7 },
-    rope: 'M800 330C760 510 700 570 620 595',
+    rope: 'M730 330C720 480 690 560 620 595',
   },
   {
-    title: 'Next app',
-    description: 'Same sign-in, still building',
-    card: { x: 1014, y: 475, width: 210 },
-    hold: { x: 974, y: 525, kind: 'pinch', color: 'gray', rotate: 18, scale: 0.7 },
-    rope: 'M800 330C840 470 900 525 974 525',
+    card: { x: 944, y: 475, width: 280 },
+    hold: { x: 904, y: 525, kind: 'pinch', color: 'coral', rotate: 18, scale: 0.7 },
+    rope: 'M730 330C770 470 830 525 904 525',
   },
 ];
 
@@ -76,6 +63,6 @@ export const careerSlots: CareerSlot[] = [
   {
     hold: { x: 925, y: 805, kind: 'jug', color: 'ink', rotate: 6, scale: 1.1, onCoral: true },
     label: { x: 1010, y: 764, width: 214 },
-    rope: 'M800 330C800 540 800 690 925 805',
+    rope: 'M730 330C730 540 780 690 925 805',
   },
 ];

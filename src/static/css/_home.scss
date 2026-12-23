@@ -9,6 +9,10 @@
   position: relative;
 }
 
+.home-intro p {
+  text-wrap: balance;
+}
+
 .home-card {
   background: var(--ink-raised);
   border: 2px solid var(--ink-line);
@@ -17,6 +21,14 @@
   display: block;
   padding: 1rem 1.25rem;
   text-decoration: none;
+
+  em {
+    color: var(--coral);
+    display: block;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 700;
+  }
 
   strong {
     display: block;
@@ -34,11 +46,6 @@
 
 a.home-card:hover {
   border-color: var(--coral);
-}
-
-.home-card-next {
-  background: var(--ink);
-  border: 2px dashed #8b938d;
 }
 
 .home-photo img {
@@ -251,7 +258,7 @@ a.home-card:hover {
     left: calc(56 * var(--u));
     position: absolute;
     top: calc(120 * var(--u));
-    width: calc(540 * var(--u));
+    width: calc(520 * var(--u));
 
     h1 {
       font-size: calc(80 * var(--u));
@@ -264,9 +271,22 @@ a.home-card:hover {
     }
   }
 
+  // Three cards share the height beside the photo, so they shrink with the map.
+  .home-card {
+    padding: 0.875rem 1.25rem;
+
+    strong {
+      font-size: calc(21 * var(--u));
+    }
+
+    span {
+      font-size: 0.9375rem;
+    }
+  }
+
   .home-photo img {
     height: calc(236 * var(--u));
-    left: calc(682 * var(--u));
+    left: calc(612 * var(--u));
     position: absolute;
     top: calc(207 * var(--u));
     width: calc(236 * var(--u));
