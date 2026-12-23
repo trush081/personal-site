@@ -21,7 +21,7 @@ const LoginForm = ({ next }: { next?: string }) => {
         </label>
       </div>
       {state?.error && <p className="dashboard-error" role="alert">{state.error}</p>}
-      <button type="submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
+      <button type="submit" className="primary" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
     </form>
   );
 };

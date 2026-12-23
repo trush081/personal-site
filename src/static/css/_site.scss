@@ -1,0 +1,138 @@
+// Header, footer, and the shell of the inner pages
+
+.site-header {
+  --focus: var(--cream);
+
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 1.0625rem;
+
+  .container {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    padding-bottom: 1.375rem;
+    padding-top: 1.375rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .brand {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-right: auto;
+    padding: 0.5rem 0;
+  }
+
+  .account-link {
+    background: var(--coral);
+    border-radius: 2em;
+    color: var(--ink);
+    font-weight: 700;
+    padding: 0.625rem 1.25rem;
+
+    &:hover {
+      background: #ff8a68;
+    }
+  }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+
+  a {
+    padding: 0.625rem 0;
+  }
+
+  span {
+    border-bottom: 3px solid transparent;
+    padding-bottom: 0.25rem;
+  }
+
+  a:hover span,
+  [aria-current] span {
+    border-color: var(--coral);
+  }
+}
+
+@media (max-width: 52rem) {
+  .site-header .container {
+    padding-bottom: 0.5rem;
+    padding-top: 0.875rem;
+  }
+
+  .site-nav {
+    font-size: 1rem;
+    gap: 0 0.5rem;
+    justify-content: space-between;
+    max-width: 28rem;
+    order: 1;
+    width: 100%;
+  }
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.page-header {
+  --focus: var(--cream);
+
+  background: var(--ink);
+  border-bottom: 8px solid var(--coral);
+  color: var(--on-ink);
+  padding: clamp(1.25rem, 4vw, 3.5rem) 0 clamp(1.25rem, 3vw, 2.25rem);
+
+  p {
+    color: var(--on-ink-muted);
+    margin-top: 0.875rem;
+  }
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.0625rem;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+
+  a {
+    padding: 0.625rem 0;
+  }
+}
+
+.page-body {
+  flex: 1;
+  background: var(--paper);
+  padding: clamp(2.25rem, 4vw, 3.25rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.site-footer {
+  --focus: var(--cream);
+
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 1.0625rem;
+  padding: 1rem 0;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li a {
+    display: block;
+    padding: 0.625rem 0;
+  }
+}

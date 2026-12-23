@@ -1,30 +1,15 @@
 import Link from 'next/link';
 
 import AccountLink from './AccountLink';
-import Hamburger from './Hamburger';
-import routes from '@/data/routes';
+import NavLinks from './NavLinks';
 
-// Websites Navbar, displays routes defined in 'src/data/routes'
 const Navigation = () => (
-  <header id="header">
-    <h1 className="index-link">
-      {routes.filter((l) => l.index).map((l) => (
-        <Link key={l.label} href={l.path}>{l.label}</Link>
-      ))}
-    </h1>
-    <nav className="links">
-      <ul>
-        {routes.filter((l) => !l.index).map((l) => (
-          <li key={l.label}>
-            <Link href={l.path}>{l.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <nav className="account-link">
+  <header className="site-header">
+    <div className="container">
+      <Link href="/" className="brand">Trenton Rush</Link>
+      <NavLinks />
       <AccountLink />
-    </nav>
-    <Hamburger />
+    </div>
   </header>
 );
 

@@ -23,7 +23,7 @@ const DashboardLayout = async ({ children }: { children: ReactNode }) => {
     <div className="dashboard-shell">
       <SideMenu items={navFor(auth, apps)} email={auth.email} role={auth.status} />
       <main className="dashboard-main">
-        <article className="post dashboard-content">
+        <article className="dashboard-content">
           {children}
         </article>
       </main>

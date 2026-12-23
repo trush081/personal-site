@@ -11,24 +11,12 @@ import '@/static/css/main.scss'; // All of our styles
 // FontAwesome's CSS is imported above, so don't inject it again at runtime.
 config.autoAddCss = false;
 
-// Self-hosted (latin subset, from Fontsource; OFL licenses alongside the files) so builds
+// Self-hosted (latin subset, from Fontsource; OFL license alongside the file) so builds
 // don't download from Google Fonts, which made CI fail intermittently.
-const sourceSans = localFont({
-  src: [
-    { path: '../static/fonts/source-sans-3-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../static/fonts/source-sans-3-latin-700-normal.woff2', weight: '700', style: 'normal' },
-  ],
-  variable: '--font-source-sans',
-  display: 'swap',
-});
-
-const raleway = localFont({
-  src: [
-    { path: '../static/fonts/raleway-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../static/fonts/raleway-latin-800-normal.woff2', weight: '800', style: 'normal' },
-    { path: '../static/fonts/raleway-latin-900-normal.woff2', weight: '900', style: 'normal' },
-  ],
-  variable: '--font-raleway',
+const spaceGrotesk = localFont({
+  src: '../static/fonts/space-grotesk-latin-wght-normal.woff2',
+  weight: '300 700',
+  variable: '--font-space-grotesk',
   display: 'swap',
 });
 
@@ -57,11 +45,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#1b1d1c',
 };
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
-  <html lang="en" className={`${sourceSans.variable} ${raleway.variable}`}>
+  <html lang="en" className={spaceGrotesk.variable}>
     <body>
       {children}
     </body>

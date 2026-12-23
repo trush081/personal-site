@@ -1,16 +1,13 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 import createClient from '@/lib/supabase/client';
 
 // Shows "Sign in" or "Overview" depending on whether the visitor has a session.
 // Checked in the browser so the public pages can stay static.
-const AccountLink = ({ onClick, render }: {
-  onClick?: () => void;
-  render?: (label: string) => ReactNode;
-}) => {
+const AccountLink = () => {
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
@@ -25,9 +22,7 @@ const AccountLink = ({ onClick, render }: {
   const label = signedIn ? 'Overview' : 'Sign in';
 
   return (
-    <Link href={signedIn ? '/dashboard' : '/login'} onClick={onClick}>
-      {render ? render(label) : label}
-    </Link>
+    <Link href={signedIn ? '/dashboard' : '/login'} className="account-link">{label}</Link>
   );
 };
 
