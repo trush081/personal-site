@@ -33,10 +33,10 @@ const Index = async () => {
     getContent('positions', defaultPositions),
   ]);
   const cards = [
-    { title: home.card1Title, text: home.card1Text, link: home.card1Link },
-    { title: home.card2Title, text: home.card2Text, link: home.card2Link },
-    { title: home.card3Title, text: home.card3Text, link: home.card3Link },
-    { title: home.card4Title, text: home.card4Text, link: home.card4Link },
+    { tag: home.card1Tag, title: home.card1Title, text: home.card1Text, link: home.card1Link },
+    { tag: home.card2Tag, title: home.card2Title, text: home.card2Text, link: home.card2Link },
+    { tag: home.card3Tag, title: home.card3Title, text: home.card3Text, link: home.card3Link },
+    { tag: home.card4Tag, title: home.card4Title, text: home.card4Text, link: home.card4Link },
   ].map((card, i) => ({ ...card, node: nodes[i] }));
   const steps = careerSteps(positions, careerSlots.length);
   const slots = careerSlots.slice(careerSlots.length - steps.length);
@@ -69,10 +69,11 @@ const Index = async () => {
                 <img src="/images/me.jpg" alt="Trenton Rush" width={400} height={400} />
               </div>
               <ul className="home-nodes">
-                {cards.map(({ title, text, link, node }) => (
+                {cards.map(({ tag, title, text, link, node }) => (
                   <li key={node.rope} style={place(node.card)}>
                     <HoldIcon {...node.hold} className="home-list-hold" />
                     <Link href={link} className="home-card">
+                      <em>{tag}</em>
                       <strong>{title}</strong>
                       <span>{text}</span>
                     </Link>

@@ -23,8 +23,9 @@ export interface Section {
 }
 
 const homeCard = (n: number): Field[] => [
+  { name: `card${n}Tag`, label: `Card ${n} tag`, type: 'text', required: true, group: `Card ${n}`, maxLength: 16 },
   { name: `card${n}Title`, label: `Card ${n} title`, type: 'text', required: true, group: `Card ${n}`, maxLength: 24 },
-  { name: `card${n}Text`, label: `Card ${n} description`, type: 'text', required: true, group: `Card ${n}`, maxLength: 60 },
+  { name: `card${n}Text`, label: `Card ${n} description`, type: 'text', required: true, group: `Card ${n}`, maxLength: 80 },
   { name: `card${n}Link`, label: `Card ${n} link (/page or https://)`, type: 'url', required: true, group: `Card ${n}` },
 ];
 

@@ -54,8 +54,8 @@ describe('sanitizeSection', () => {
 
   it('accepts the default homepage and limits text that has to fit the map', () => {
     expect(sanitizeSection(section('home'), home)).toEqual(home);
-    expect(() => sanitizeSection(section('home'), { ...home, card1Text: 'x'.repeat(61) }))
-      .toThrow('Card 1 description is too long (60 characters at most)');
+    expect(() => sanitizeSection(section('home'), { ...home, card1Text: 'x'.repeat(81) }))
+      .toThrow('Card 1 description is too long (80 characters at most)');
   });
 
   it('drops fields that are not in the schema', () => {
