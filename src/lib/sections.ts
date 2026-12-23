@@ -36,9 +36,8 @@ const sections: Section[] = [
     description: 'The opening lines and four cards on the homepage. The career steps come from Experience.',
     kind: 'object',
     fields: [
-      { name: 'headline', label: 'Headline', type: 'text', required: true, maxLength: 40 },
-      { name: 'role', label: 'Role', type: 'text', required: true, maxLength: 60 },
-      { name: 'intro', label: 'Intro', type: 'textarea', required: true, maxLength: 200 },
+      { name: 'headline', label: 'Headline', type: 'text', required: true, maxLength: 30 },
+      { name: 'intro', label: 'Intro', type: 'textarea', required: true, maxLength: 120 },
       ...[1, 2, 3, 4].flatMap(homeCard),
     ],
   },

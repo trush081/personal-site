@@ -11,9 +11,15 @@ import { getContent } from '@/lib/content';
 import defaultHome, { type HomeContent } from '@/data/home';
 import defaultPositions from '@/data/resume/positions';
 
-export const metadata: Metadata = {
-  description: "Trenton Rush's personal website. Kentucky based University of Kentucky graduate.",
-  alternates: { canonical: '/' },
+const getHome = () => getContent<HomeContent>('home', defaultHome);
+
+// The headline doesn't repeat the name (it's in the menu), so search results get it here.
+export const generateMetadata = async (): Promise<Metadata> => {
+  const { headline, intro } = await getHome();
+  return {
+    description: `Trenton Rush, ${headline}. ${intro}`,
+    alternates: { canonical: '/' },
+  };
 };
 
 // Read by _home.scss to place an item on the wide-screen map.
@@ -23,7 +29,7 @@ const place = ({ x, y, width }: { x: number; y: number; width: number }) => (
 
 const Index = async () => {
   const [home, positions] = await Promise.all([
-    getContent<HomeContent>('home', defaultHome),
+    getHome(),
     getContent('positions', defaultPositions),
   ]);
   const cards = [
@@ -52,7 +58,6 @@ const Index = async () => {
             <div className="home-inner">
               <div className="home-intro">
                 <h1>{home.headline}</h1>
-                <p className="home-role">{home.role}</p>
                 <p>{home.intro}</p>
               </div>
               <div className="home-photo">

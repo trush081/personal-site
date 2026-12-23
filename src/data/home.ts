@@ -1,9 +1,8 @@
 // The homepage's opening lines and its four cards. Where each card sits on the map is in
 // src/components/Home/route.ts.
 const home = {
-  headline: 'Trenton Rush',
-  role: 'Technical Delivery Manager',
-  intro: 'I build tools that save teams hours every week.',
+  headline: 'Technical Delivery Manager',
+  intro: 'I deliver technical projects on time and build AI automation that streamlines how teams work.',
   card1Title: 'Resume',
   card1Text: 'My jobs, skills and education',
   card1Link: '/resume',
