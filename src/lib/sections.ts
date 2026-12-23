@@ -1,5 +1,5 @@
 import { iconNames } from '@/components/Contact/icons';
-import { isUsername, liveKinds } from '@/lib/live-stats';
+import { isUsername, liveKinds, usernameKinds } from '@/lib/stat-kinds';
 import { isDate } from '@/lib/years';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'url' | 'strings' | 'tags' | 'select' | 'image';
@@ -167,7 +167,7 @@ const sections: Section[] = [
   {
     key: 'stat-tiles',
     title: 'Stats',
-    description: 'The tiles on the Stats page. "age" shows a live-ticking age; "years-since" counts full years from a date; "github-commits" and "chess-rapid" update by themselves and hide if the other site is down.',
+    description: 'The tiles on the Stats page. "age" shows a live-ticking age; "years-since" counts full years from a date; "github-commits", "chess-rapid" and "spotify-artists" (see Manage > Connections) update by themselves and hide if the other site is down.',
     kind: 'list',
     itemLabel: 'label',
     fields: [
@@ -254,7 +254,7 @@ const sanitizeItem = (section: Section, raw: unknown): Json => {
     if (out.kind === 'years-since' && !isDate(String(out.value))) {
       throw new Error(`${out.label}: the value must be a date like 2022-01-31`);
     }
-    if (liveKinds.includes(String(out.kind)) && !isUsername(String(out.value))) {
+    if ((usernameKinds as readonly string[]).includes(String(out.kind)) && !isUsername(String(out.value))) {
       throw new Error(`${out.label}: the value must be a username`);
     }
   }

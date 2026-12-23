@@ -1,9 +1,12 @@
+import { getTopArtists } from '@/lib/spotify';
+import { isUsername, usernameKinds } from '@/lib/stat-kinds';
 import type { Stat } from '@/data/stats';
 
 // Numbers read from other sites. Each one returns null when its site is down, slow or answers
 // with something unexpected, and the Stats page then leaves that tile out.
 export interface LiveStat {
-  value: string;
+  value?: string;
+  items?: Stat['items'];
   note?: string;
   link: string;
 }
@@ -107,22 +110,33 @@ const chessRapid = async (username: string): Promise<LiveStat | null> => {
   };
 };
 
-const sources = { 'github-commits': githubCommits, 'chess-rapid': chessRapid };
+// Spotify's top artists cover roughly the last 4 weeks.
+const spotifyArtists = async (): Promise<LiveStat | null> => {
+  const artists = await getTopArtists();
+  if (!artists?.length) return null;
+  return { items: artists, link: 'https://open.spotify.com' };
+};
 
-export const liveKinds = Object.keys(sources);
+const sources: Partial<Record<string, (username: string) => Promise<LiveStat | null>>> = {
+  'github-commits': githubCommits,
+  'chess-rapid': chessRapid,
+  'spotify-artists': spotifyArtists,
+};
 
-export const isUsername = (text: string) => /^[a-z0-9_-]{1,40}$/i.test(text);
+const needsUsername = (kind?: string) => (usernameKinds as readonly (string | undefined)[]).includes(kind);
 
 // Fills in the live tiles (for those, the saved `value` is the username) and drops the ones
 // that have nothing to show. A note or link saved in the dashboard wins over the live one.
 export const resolveStats = async (stats: Stat[]): Promise<Stat[]> => {
   const resolved = await Promise.all(stats.map(async (stat) => {
-    const source = sources[stat.kind as keyof typeof sources];
+    const source = sources[stat.kind ?? 'text'];
     if (!source) return stat;
-    if (!isUsername(stat.value)) return null;
+    if (needsUsername(stat.kind) && !isUsername(stat.value)) return null;
     try {
       const live = await source(stat.value);
-      return live && { ...stat, value: live.value, note: stat.note || live.note, link: stat.link || live.link };
+      return live && {
+        ...stat, value: live.value ?? '', items: live.items, note: stat.note || live.note, link: stat.link || live.link,
+      };
     } catch {
       return null;
     }

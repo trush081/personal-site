@@ -33,6 +33,7 @@ const navItems: NavItem[] = [
       { label: 'Apps', href: '/dashboard/manage/apps' },
       { label: 'Groups', href: '/dashboard/manage/groups' },
       { label: 'Users', href: '/dashboard/manage/users' },
+      { label: 'Connections', href: '/dashboard/manage/connections' },
     ],
   },
   { label: 'Account', href: '/dashboard/account' },

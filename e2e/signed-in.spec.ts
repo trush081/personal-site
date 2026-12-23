@@ -140,6 +140,33 @@ test('the homepage intro and cards can be edited in the dashboard', async ({ pag
   await visitor.close();
 });
 
+test('the owner can start connecting Spotify, and a forged callback is refused', async ({ page }) => {
+  await page.goto('/dashboard/manage/connections');
+  await signIn(page, owner);
+  await expect(page).toHaveURL(/\/dashboard\/manage\/connections$/);
+
+  // Read where the button leads without going to Spotify.
+  const href = await page.getByRole('link', { name: 'Connect Spotify' }).getAttribute('href');
+  const start = await page.request.get(href!, { maxRedirects: 0 });
+  const spotify = new URL(start.headers().location);
+  expect(spotify.origin).toBe('https://accounts.spotify.com');
+  expect(spotify.searchParams.get('scope')).toBe('user-top-read');
+  expect(spotify.searchParams.get('redirect_uri')).toMatch(/\/dashboard\/manage\/connections\/spotify\/callback$/);
+
+  await page.goto('/dashboard/manage/connections/spotify/callback?code=x&state=forged');
+  await expect(page.getByText('Spotify could not be connected.')).toBeVisible();
+});
+
+test('the Spotify key cannot be read with the public key or by a signed-in user', async () => {
+  const { error: insertError } = await admin.from('service_connections').upsert({ service: 'spotify', refresh_token: 'secret' });
+  expect(insertError).toBeNull();
+  const visitor = createClient(supabaseUrl, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
+  expect((await visitor.from('service_connections').select()).error?.code).toBe('42501');
+  await visitor.auth.signInWithPassword({ email: owner, password });
+  expect((await visitor.from('service_connections').select()).error?.code).toBe('42501');
+  await admin.from('service_connections').delete().eq('service', 'spotify');
+});
+
 test('an account without the admin role cannot edit content', async ({ page }) => {
   await page.goto('/login');
   await signIn(page, member);

@@ -8,7 +8,8 @@ import type { AuthState } from '@/lib/auth';
 const auth = vi.hoisted(() => ({ state: { status: 'signed-out' } as AuthState }));
 const supabase = vi.hoisted(() => ({ server: vi.fn(), admin: vi.fn() }));
 
-vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), updateTag: vi.fn() }));
+vi.mock('server-only', () => ({}));
+vi.mock('next/cache', () => ({ revalidatePath: vi.fn(), updateTag: vi.fn(), unstable_cache: (fn: unknown) => fn }));
 vi.mock('@/lib/supabase/server', () => ({ default: supabase.server }));
 vi.mock('@/lib/supabase/admin', () => ({ default: supabase.admin, isAdminApiConfigured: () => true }));
 vi.mock('@/lib/auth', async (importOriginal) => ({
@@ -20,6 +21,7 @@ const modules = {
   owner: {
     manage: await import('./manage'),
     users: await import('./users'),
+    connections: await import('./connections'),
   },
   admin: {
     content: await import('./content'),
