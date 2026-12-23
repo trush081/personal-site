@@ -1,0 +1,104 @@
+// Sign-in and "Sign in with Trenton" consent pages
+
+.auth {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+.auth-holds {
+  left: calc(50% - 640px);
+  position: absolute;
+  top: calc(50% - 400px);
+  z-index: -1;
+}
+
+.auth-hold {
+  display: none;
+  margin-bottom: -1.25rem;
+  width: 7rem;
+  z-index: -1;
+}
+
+.auth-card {
+  --focus: var(--ink);
+
+  background: var(--paper);
+  border-radius: 22px;
+  border-top: 8px solid var(--coral);
+  color: var(--ink);
+  max-width: 27.5rem;
+  padding: 2.25rem 2.5rem;
+  width: 100%;
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  > p,
+  > ul {
+    margin: 0 0 1.25rem;
+  }
+
+  > ul {
+    padding-left: 1.25rem;
+  }
+
+  > .auth-brand {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    margin-bottom: 0.375rem;
+  }
+
+  > .auth-subtitle {
+    margin-top: -1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-form button {
+    width: 100%;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.auth-back {
+  background: var(--wall);
+  font-size: 1.0625rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 60rem) {
+  .auth-holds {
+    display: none;
+  }
+
+  .auth-hold {
+    display: block;
+  }
+
+  .auth-card {
+    padding: 1.75rem 1.5rem;
+  }
+}

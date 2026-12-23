@@ -1,0 +1,297 @@
+// Homepage. From 1100px up it is a map: items are placed at the coordinates in
+// components/Home/route.ts, scaled by --u. Below that it is a list along one rope.
+
+.home {
+  container-type: inline-size;
+}
+
+.home-stage {
+  position: relative;
+}
+
+.home-card {
+  background: var(--ink-raised);
+  border: 2px solid var(--ink-line);
+  border-radius: 18px;
+  color: var(--on-ink);
+  display: block;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+
+  strong {
+    display: block;
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+
+  span {
+    color: var(--on-ink-muted);
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+a.home-card:hover {
+  border-color: var(--coral);
+}
+
+.home-card-next {
+  background: var(--ink);
+  border: 2px dashed #8b938d;
+}
+
+.home-photo img {
+  border: 8px solid var(--coral);
+  border-radius: 48% 52% 46% 54%;
+  display: block;
+  object-fit: cover;
+  position: relative;
+}
+
+.home-nodes,
+.home-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-steps {
+  line-height: 1.35;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 1.375rem;
+  }
+}
+
+.home-intro,
+.home-career-intro > *,
+.home-steps li > div {
+  background: var(--wall);
+  box-shadow: 0 0 0 0.375rem var(--wall);
+}
+
+.home-career-intro a {
+  display: inline-block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+
+  &:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+@media (max-width: 68.74rem) {
+  .home-map {
+    display: none;
+  }
+
+  .home-inner {
+    margin: 0 auto;
+    max-width: 40rem;
+    padding: 0 1.5rem;
+  }
+
+  .home-hero {
+    padding: 1.25rem 0 0;
+  }
+
+  .home-intro p {
+    margin-top: 1.125rem;
+  }
+
+  .home-photo {
+    height: 13.5rem;
+    margin-top: 1.5rem;
+    position: relative;
+
+    img {
+      border-width: 6px;
+      height: 10.75rem;
+      left: calc(50% - 5.375rem);
+      position: absolute;
+      top: 1rem;
+      width: 10.75rem;
+    }
+  }
+
+  .home-photo-hold {
+    height: 14.2rem;
+    left: calc(50% - 8.2rem);
+    position: absolute;
+    top: -0.75rem;
+    width: 16.4rem;
+  }
+
+  // From the photo down to the rope that runs along the left edge of the list.
+  .home-photo-rope {
+    bottom: -1.5rem;
+    height: 6.5rem;
+    left: 1.75rem;
+    overflow: visible;
+    position: absolute;
+    width: calc(50% - 1.75rem);
+
+    .rope {
+      stroke-width: 4;
+    }
+  }
+
+  .home-nodes li,
+  .home-steps li {
+    align-items: center;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 3.5rem 1fr;
+    padding: 0.5rem 0;
+    position: relative;
+
+    &::before {
+      background: radial-gradient(circle, var(--cream) 2px, transparent 2.5px) center top / 6px 15px repeat-y;
+      bottom: 0;
+      content: '';
+      left: 1.5625rem;
+      position: absolute;
+      top: 0;
+      width: 6px;
+    }
+  }
+
+  .home-nodes {
+    padding-top: 1.5rem;
+
+    li:last-child {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  // Newest first, so the rope still leads down through time.
+  .home-steps {
+    display: flex;
+    flex-direction: column-reverse;
+
+    li {
+      padding: 1rem 0;
+    }
+
+    li:first-child::before {
+      bottom: 50%;
+    }
+  }
+
+  .home-list-hold {
+    height: 4rem;
+    margin-left: -0.55rem;
+    position: relative;
+    width: 4.6rem;
+  }
+
+  .home-career {
+    padding-bottom: 2rem;
+  }
+
+  .home-career-intro {
+    padding: 2rem 0 0.5rem 4.75rem;
+    position: relative;
+
+    &::before {
+      background: radial-gradient(circle, var(--cream) 2px, transparent 2.5px) center top / 6px 15px repeat-y;
+      bottom: 0;
+      content: '';
+      left: 1.5625rem;
+      position: absolute;
+      top: 0;
+      width: 6px;
+    }
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .home-stage {
+    --u: calc(min(100cqw, 1280px) / 1280);
+  }
+
+  .home-list-hold,
+  .home-photo-hold,
+  .home-photo-rope {
+    display: none;
+  }
+
+  .home-map {
+    height: calc(1220 * var(--u));
+    left: calc(50% - 640 * var(--u));
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: calc(1280 * var(--u));
+  }
+
+  .home-inner {
+    margin: 0 auto;
+    position: relative;
+    width: calc(1280 * var(--u));
+  }
+
+  .home-hero {
+    height: calc(730 * var(--u));
+  }
+
+  .home-career {
+    height: calc(490 * var(--u));
+  }
+
+  .home-intro {
+    left: calc(56 * var(--u));
+    position: absolute;
+    top: calc(120 * var(--u));
+    width: calc(540 * var(--u));
+
+    h1 {
+      font-size: calc(80 * var(--u));
+    }
+
+    p {
+      font-size: 1.3125rem;
+      margin-top: 1.625rem;
+      max-width: 29rem;
+    }
+  }
+
+  .home-photo img {
+    height: calc(236 * var(--u));
+    left: calc(682 * var(--u));
+    position: absolute;
+    top: calc(207 * var(--u));
+    width: calc(236 * var(--u));
+  }
+
+  .home-nodes li,
+  .home-steps li {
+    left: calc(var(--x) * var(--u));
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+  }
+
+  // Coordinates cover both sections; the career band starts 730 units down.
+  .home-steps li {
+    top: calc((var(--y) - 730) * var(--u));
+  }
+
+  .home-career-intro {
+    left: calc(56 * var(--u));
+    position: absolute;
+    top: calc(52 * var(--u));
+
+    h2 {
+      font-size: 3rem;
+    }
+  }
+}

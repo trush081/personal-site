@@ -19,7 +19,7 @@ const EmailLink = ({ loopMessage = false }: { loopMessage?: boolean }) => {
 
   return (
     <div
-      className="inline-container"
+      className="email-link"
       style={isValid ? {} : { color: 'red' }}
       onMouseEnter={pause}
       onMouseLeave={resume}

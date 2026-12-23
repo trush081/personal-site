@@ -24,16 +24,12 @@ const About = async () => {
     .filter((s) => s.length).length;
 
   return (
-    <Main>
-      <article className="post markdown" id="about">
-        <header>
-          <div className="title">
-            <h2><Link href="/about">About Me</Link></h2>
-            <p>(in about {count} words)</p>
-          </div>
-        </header>
+    <Main title="About Me" intro={<p>(in about {count} words)</p>} id="about">
+      <div className="prose">
         <ReactMarkdown
           components={{
+            // The page title is the only h1.
+            h1: ({ children }) => <h2>{children}</h2>,
             // Use client-side navigation for links within the site
             a: ({ href = '', children }) => (href.startsWith('/')
               ? <Link href={href}>{children}</Link>
@@ -42,7 +38,7 @@ const About = async () => {
         >
           {markdown}
         </ReactMarkdown>
-      </article>
+      </div>
     </Main>
   );
 };

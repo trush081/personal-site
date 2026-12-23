@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import Main from '@/components/Template/Main';
 import EmailLink from '@/components/Contact/EmailLink';
@@ -11,19 +10,10 @@ export const metadata: Metadata = {
 };
 
 const Contact = () => (
-  <Main>
-    <article className="post" id="contact">
-      <header>
-        <div className="title">
-          <h2><Link href="/contact">Contact</Link></h2>
-        </div>
-      </header>
-      <div className="email-at">
-        <p>Feel free to get in touch. You can email me at: </p>
-        <EmailLink />
-      </div>
-      <ContactIcons />
-    </article>
+  <Main title="Contact" id="contact">
+    <p>Feel free to get in touch. You can email me at:</p>
+    <EmailLink />
+    <ContactIcons />
   </Main>
 );
 

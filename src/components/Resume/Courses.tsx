@@ -1,31 +1,21 @@
-import Course from './Courses/Course';
-import type { Course as CourseData } from '@/data/resume/courses';
+import Row from './Row';
+import type { Course } from '@/data/resume/courses';
 
-const getRows = (courses: CourseData[]) => [...courses].sort((a, b) => {
-  let ret = 0;
-  if (a.university > b.university) ret = -1;
-  else if (a.university < b.university) ret = 1;
-  else if (a.number > b.number) ret = 1;
-  else if (a.number < b.number) ret = -1;
-  return ret;
-}).map((course, idx) => (
-  <Course
-    data={course}
-    key={course.title}
-    last={idx === courses.length - 1}
-  />
+const sorted = (courses: Course[]) => [...courses].sort((a, b) => (
+  b.university.localeCompare(a.university) || a.number.localeCompare(b.number)
 ));
 
-const Courses = ({ data = [] }: { data?: CourseData[] }) => (
-  <div className="courses">
-    <div className="link-to" id="courses" />
-    <div className="title">
-      <h3>Selected Courses</h3>
+const Courses = ({ data = [] }: { data?: Course[] }) => (
+  <section id="courses">
+    <h2>Selected Courses</h2>
+    <div className="rows-compact">
+      {sorted(data).map((course) => (
+        <Row key={course.title} label={course.number}>
+          <p><a href={course.link}>{course.title}</a></p>
+        </Row>
+      ))}
     </div>
-    <ul className="course-list">
-      {getRows(data)}
-    </ul>
-  </div>
+  </section>
 );
 
 export default Courses;

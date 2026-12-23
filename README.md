@@ -62,4 +62,4 @@ Vercel deploys `main` automatically on every push, and builds a preview deployme
 ## Acknowledgements
 
 * Originally based on [personal-site](https://github.com/mldangelo/personal-site) by [@mldangelo](https://github.com/mldangelo) ([MIT](./LICENSE)).
-* Design based on [Future Imperfect](https://html5up.net/future-imperfect) by [@ajlkn](https://github.com/ajlkn) for [HTML5 UP](https://html5up.net) ([CCA 3.0](https://html5up.net/license)).
+* Font: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) ([OFL](./src/static/fonts/OFL-space-grotesk.txt)).
