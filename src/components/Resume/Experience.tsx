@@ -10,7 +10,7 @@ const Experience = ({ data = [] }: { data?: Position[] }) => (
     {data.map((job) => (
       <Job
         data={job}
-        key={job.company}
+        key={`${job.company}-${job.daterange}`}
       />
     ))}
   </div>

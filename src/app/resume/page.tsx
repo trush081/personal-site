@@ -12,7 +12,7 @@ import { getContent } from '@/lib/content';
 import defaultCourses from '@/data/resume/courses';
 import defaultDegrees from '@/data/resume/degrees';
 import defaultPositions from '@/data/resume/positions';
-import { skills as defaultSkills, buildCategories } from '@/data/resume/skills';
+import { skills as defaultSkills } from '@/data/resume/skills';
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -34,7 +34,6 @@ const Resume = async () => {
     getContent('positions', defaultPositions),
     getContent('skills', defaultSkills),
   ]);
-  const categories = buildCategories(skills);
 
   return (
     <Main>
@@ -52,7 +51,7 @@ const Resume = async () => {
         </header>
         <Education data={degrees} />
         <Experience data={positions} />
-        <Skills skills={skills} categories={categories} />
+        <Skills skills={skills} />
         <Courses data={courses} />
         <References />
       </article>

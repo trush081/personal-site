@@ -74,12 +74,11 @@ const sections: Section[] = [
   {
     key: 'skills',
     title: 'Skills',
-    description: 'Skill bars on the Resume page. Competency is 1 (least familiar) to 5 (most).',
+    description: 'Skills on the Resume page, listed by category in this order.',
     kind: 'list',
     itemLabel: 'title',
     fields: [
       { name: 'title', label: 'Skill', type: 'text', required: true },
-      { name: 'competency', label: 'Competency (1-5)', type: 'number', required: true },
       { name: 'category', label: 'Categories (comma separated)', type: 'tags', required: true },
     ],
   },
@@ -93,8 +92,8 @@ const sections: Section[] = [
       { name: 'title', label: 'Title', type: 'text', required: true },
       { name: 'subtitle', label: 'Subtitle', type: 'text' },
       { name: 'link', label: 'Link', type: 'url' },
-      { name: 'image', label: 'Image', type: 'image', required: true },
-      { name: 'date', label: 'Date (YYYY-MM-DD)', type: 'text', required: true },
+      { name: 'image', label: 'Image', type: 'image' },
+      { name: 'date', label: 'Date (YYYY-MM-DD)', type: 'text' },
       { name: 'desc', label: 'Description', type: 'textarea', required: true },
     ],
   },
@@ -192,10 +191,6 @@ const sanitizeItem = (section: Section, raw: unknown): Json => {
     out[field.name] = value;
   });
 
-  if (section.key === 'skills') {
-    const c = out.competency as number;
-    if (c < 1 || c > 5) throw new Error('Competency must be between 1 and 5');
-  }
   if (section.key === 'stats' && !out.kind) out.kind = 'text';
   return out;
 };

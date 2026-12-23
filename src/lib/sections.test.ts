@@ -11,9 +11,9 @@ const section = (key: string) => {
 describe('sanitizeSection', () => {
   it('coerces form text into the stored shape', () => {
     const [skill] = sanitizeSection(section('skills'), [
-      { title: ' TypeScript ', competency: '4', category: 'Web, Languages, Web' },
+      { title: ' TypeScript ', category: 'Web, Languages, Web' },
     ]) as Record<string, unknown>[];
-    expect(skill).toEqual({ title: 'TypeScript', competency: 4, category: ['Languages', 'Web'] });
+    expect(skill).toEqual({ title: 'TypeScript', category: ['Languages', 'Web'] });
   });
 
   it('splits bullet points on new lines and drops blanks', () => {
@@ -35,17 +35,20 @@ describe('sanitizeSection', () => {
     });
   });
 
-  it('enforces required fields, numbers, select options and ranges', () => {
+  it('enforces required fields, numbers and select options', () => {
     expect(() => sanitizeSection(section('degrees'), [{ degree: 'BS', school: '' , year: '2020' }])).toThrow(/School is required/);
     expect(() => sanitizeSection(section('degrees'), [{ degree: 'BS', school: 'U', year: 'soon' }])).toThrow(/must be a number/);
     expect(() => sanitizeSection(section('stats'), [{ label: 'X', kind: 'script' }])).toThrow(/invalid option/);
-    expect(() => sanitizeSection(section('skills'), [{ title: 'X', competency: '9', category: 'a' }])).toThrow(/between 1 and 5/);
   });
 
   it('rejects the wrong container type and oversized lists', () => {
     expect(() => sanitizeSection(section('skills'), { title: 'X' })).toThrow(/Expected a list/);
     expect(() => sanitizeSection(section('about'), ['x'])).toThrow(/Invalid item/);
     expect(() => sanitizeSection(section('courses'), Array(101).fill({}))).toThrow(/Too many items/);
+  });
+
+  it('accepts a project without an image or date', () => {
+    expect(() => sanitizeSection(section('projects'), [{ title: 'X', desc: 'y' }])).not.toThrow();
   });
 
   it('drops fields that are not in the schema', () => {
