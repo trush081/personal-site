@@ -7,6 +7,7 @@ import { requireRole } from '@/lib/auth';
 import { getContent } from '@/lib/content';
 import { getSection } from '@/lib/sections';
 import contact from '@/data/contact';
+import home from '@/data/home';
 import projects from '@/data/projects';
 import courses from '@/data/resume/courses';
 import degrees from '@/data/resume/degrees';
@@ -16,6 +17,7 @@ import stats from '@/data/stats/personal';
 
 // Shown when a section has not been saved to the database yet.
 const defaults: Record<string, unknown> = {
+  home,
   about: { markdown: readFileSync(path.join(process.cwd(), 'src/data/about.md'), 'utf8') },
   positions,
   degrees,

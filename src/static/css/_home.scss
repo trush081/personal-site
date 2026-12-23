@@ -9,6 +9,15 @@
   position: relative;
 }
 
+.home-intro p {
+  text-wrap: balance;
+}
+
+.home-intro .home-role {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
 .home-card {
   background: var(--ink-raised);
   border: 2px solid var(--ink-line);
@@ -34,11 +43,6 @@
 
 a.home-card:hover {
   border-color: var(--coral);
-}
-
-.home-card-next {
-  background: var(--ink);
-  border: 2px dashed #8b938d;
 }
 
 .home-photo img {

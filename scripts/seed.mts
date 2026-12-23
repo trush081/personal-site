@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import contact from '../src/data/contact.ts';
+import home from '../src/data/home.ts';
 import projects from '../src/data/projects.ts';
 import courses from '../src/data/resume/courses.ts';
 import degrees from '../src/data/resume/degrees.ts';
@@ -13,7 +14,7 @@ import stats from '../src/data/stats/personal.ts';
 const about = { markdown: readFileSync('src/data/about.md', 'utf8') };
 
 const sections: Record<string, unknown> = {
-  about, positions, degrees, courses, skills, projects, contact, stats,
+  home, about, positions, degrees, courses, skills, projects, contact, stats,
 };
 
 const rows = Object.entries(sections).map(([key, data]) => (

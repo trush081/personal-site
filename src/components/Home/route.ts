@@ -6,9 +6,6 @@ import type { HoldProps } from '@/components/Climb/Hold';
 export const MAP = { width: 1280, height: 1220 };
 
 export interface HomeNode {
-  title: string;
-  description: string;
-  href?: string;
   card: { x: number; y: number; width: number };
   hold: HoldProps;
   rope: string;
@@ -16,36 +13,26 @@ export interface HomeNode {
 
 export const photoHold: HoldProps = { x: 800, y: 330, kind: 'jug', color: 'coral', rotate: 6, scale: 2.35 };
 
+// One per homepage card, in the order of the cards in src/data/home.ts.
 export const nodes: HomeNode[] = [
   {
-    title: 'Agenda',
-    description: 'A trip planner for traveling with other people',
-    href: 'https://agenda.trentonrush.com',
     card: { x: 996, y: 40, width: 228 },
     hold: { x: 956, y: 95, kind: 'sloper', color: 'coral', rotate: -12, scale: 0.75 },
     rope: 'M800 330C800 170 860 100 956 95',
   },
   {
-    title: 'Automation',
-    description: 'Claude Code, Claude API, Google Antigravity',
-    href: '/resume#skills',
     card: { x: 1014, y: 255, width: 210 },
     hold: { x: 974, y: 314, kind: 'crimp', color: 'cream', rotate: -18, scale: 0.75 },
     rope: 'M800 330C880 330 930 314 974 314',
   },
   {
-    title: 'About me',
-    description: 'Piano, chess, Arduino, and more books than I should',
-    href: '/about',
     card: { x: 290, y: 542, width: 286 },
     hold: { x: 620, y: 595, kind: 'jug', color: 'cream', rotate: -8, scale: 0.7 },
     rope: 'M800 330C760 510 700 570 620 595',
   },
   {
-    title: 'Next app',
-    description: 'Same sign-in, still building',
     card: { x: 1014, y: 475, width: 210 },
-    hold: { x: 974, y: 525, kind: 'pinch', color: 'gray', rotate: 18, scale: 0.7 },
+    hold: { x: 974, y: 525, kind: 'pinch', color: 'coral', rotate: 18, scale: 0.7 },
     rope: 'M800 330C840 470 900 525 974 525',
   },
 ];

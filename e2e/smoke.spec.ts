@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', heading: 'Automating stuff with AI.' },
+  { path: '/', heading: 'Trenton Rush' },
   { path: '/about', heading: 'About Me' },
   { path: '/resume', heading: 'Resume' },
   { path: '/projects', heading: 'Projects' },

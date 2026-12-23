@@ -9,6 +9,8 @@ export interface Field {
   required?: boolean;
   options?: string[]; // for 'select'
   help?: string;
+  group?: string; // heading shown above the first field of a group
+  maxLength?: number; // for text that has to fit a fixed space
 }
 
 export interface Section {
@@ -20,8 +22,26 @@ export interface Section {
   fields: Field[];
 }
 
+const homeCard = (n: number): Field[] => [
+  { name: `card${n}Title`, label: `Card ${n} title`, type: 'text', required: true, group: `Card ${n}`, maxLength: 24 },
+  { name: `card${n}Text`, label: `Card ${n} description`, type: 'text', required: true, group: `Card ${n}`, maxLength: 60 },
+  { name: `card${n}Link`, label: `Card ${n} link (/page or https://)`, type: 'url', required: true, group: `Card ${n}` },
+];
+
 // Each entry maps to one row in the `site_content` table (see supabase/migrations).
 const sections: Section[] = [
+  {
+    key: 'home',
+    title: 'Homepage',
+    description: 'The opening lines and four cards on the homepage. The career steps come from Experience.',
+    kind: 'object',
+    fields: [
+      { name: 'headline', label: 'Headline', type: 'text', required: true, maxLength: 40 },
+      { name: 'role', label: 'Role', type: 'text', required: true, maxLength: 60 },
+      { name: 'intro', label: 'Intro', type: 'textarea', required: true, maxLength: 200 },
+      ...[1, 2, 3, 4].flatMap(homeCard),
+    ],
+  },
   {
     key: 'about',
     title: 'About',
@@ -187,7 +207,9 @@ const sanitizeItem = (section: Section, raw: unknown): Json => {
     const value = sanitizeField(field, item[field.name]);
     const empty = value === '' || value === null || (Array.isArray(value) && value.length === 0);
     if (field.required && empty) throw new Error(`${field.label} is required`);
-    if (typeof value === 'string' && value.length > MAX_TEXT) throw new Error(`${field.label} is too long`);
+    if (typeof value === 'string' && value.length > (field.maxLength ?? MAX_TEXT)) {
+      throw new Error(`${field.label} is too long${field.maxLength ? ` (${field.maxLength} characters at most)` : ''}`);
+    }
     out[field.name] = value;
   });
 
