@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+const spotify = vi.hoisted(() => ({ getTopArtists: vi.fn() }));
+vi.mock('@/lib/spotify', () => spotify);
+
 import type { Stat } from '@/data/stats';
 import { resolveStats } from './live-stats';
 
@@ -64,6 +67,17 @@ describe('resolveStats', () => {
   ])('leaves live tiles out on %s, and keeps the rest', async (_name, body, status) => {
     respond(body, status);
     expect(await resolveStats([github, plain, chess])).toEqual([plain]);
+  });
+
+  it('lists Spotify artists, and hides the tile when there are none', async () => {
+    const stat: Stat = { key: 's', label: 'Artists', value: '', kind: 'spotify-artists' };
+    const artists = [{ name: 'A', link: 'https://open.spotify.com/artist/a' }];
+    spotify.getTopArtists.mockResolvedValueOnce(artists);
+    expect(await resolveStats([stat])).toMatchObject([{ items: artists, link: 'https://open.spotify.com' }]);
+    spotify.getTopArtists.mockResolvedValueOnce(null);
+    expect(await resolveStats([stat])).toEqual([]);
+    spotify.getTopArtists.mockRejectedValueOnce(new Error('down'));
+    expect(await resolveStats([stat])).toEqual([]);
   });
 
   it('never puts anything but a username in a request', async () => {

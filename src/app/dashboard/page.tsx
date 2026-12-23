@@ -6,12 +6,15 @@ import { getMyApps } from '@/lib/apps';
 import { hasRole, requireRole } from '@/lib/auth';
 import { navFor } from '@/lib/dashboard-nav';
 import { getSection } from '@/lib/sections';
+import { spotifyNeedsReconnect } from '@/lib/spotify';
 import createClient from '@/lib/supabase/server';
 
 const Overview = async () => {
   const auth = await requireRole('user');
   const apps = await getMyApps();
   const tools = navFor(auth).filter((item) => item.href !== '/dashboard');
+
+  const reconnectSpotify = hasRole(auth, 'owner') && await spotifyNeedsReconnect();
 
   let recent: { key: string; updated_at: string }[] = [];
   if (hasRole(auth, 'admin')) {
@@ -32,6 +35,13 @@ const Overview = async () => {
           <p>Welcome back{auth.email ? `, ${auth.email}` : ''}</p>
         </div>
       </header>
+
+      {reconnectSpotify && (
+        <p>
+          Spotify&apos;s access is ending or has ended. <Link href="/dashboard/manage/connections">Reconnect it</Link> to
+          keep your top artists on the Stats page.
+        </p>
+      )}
 
       {apps.length > 0 && (
         <>

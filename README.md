@@ -59,6 +59,17 @@ Apps on other Supabase projects can use these accounts as a login provider ("Sig
 
 Vercel deploys `main` automatically on every push, and builds a preview deployment for every other branch and pull request.
 
+## Spotify
+
+The Stats page can show the owner's top five Spotify artists of the last 4 weeks.
+
+1. Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) (needs Spotify Premium) with the
+   Web API and this redirect URI: `https://www.trentonrush.com/dashboard/manage/connections/spotify/callback`
+2. Add its `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in Vercel and redeploy. `SUPABASE_SECRET_KEY` must be set too.
+3. Press **Connect Spotify** at **Manage > Connections** in the dashboard.
+
+Spotify ends access 6 months after connecting. The dashboard shows a reminder 2 weeks before; press **Reconnect Spotify**.
+
 ## Acknowledgements
 
 * Originally based on [personal-site](https://github.com/mldangelo/personal-site) by [@mldangelo](https://github.com/mldangelo) ([MIT](./LICENSE)).

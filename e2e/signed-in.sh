@@ -31,5 +31,8 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(value PUBLISHABLE_KEY)
 SUPABASE_SECRET_KEY=$(value SECRET_KEY)
 export NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY SUPABASE_SECRET_KEY
 
+# Made-up, so the Connections page has something to work with. No test signs in to Spotify.
+export SPOTIFY_CLIENT_ID=e2e SPOTIFY_CLIENT_SECRET=e2e
+
 npm run build
 npx playwright test --project=signed-in
