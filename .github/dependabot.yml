@@ -1,8 +1,23 @@
-# npm packages are updated by a weekly scheduled Claude task (minor/patch, with tests run),
-# so Dependabot only watches the GitHub Actions used by CI, to avoid competing npm PRs.
-# Security alerts for npm still come from GitHub's Dependabot alerts setting.
+# npm: one grouped pull request a week with minor and patch updates, which
+# .github/workflows/dependabot-auto-merge.yml merges once the required checks pass.
+# Major updates don't match the group, so each opens its own pull request and waits for review.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      # Early, so updates are live before the weekly check of the site at 8:38 AM.
+      time: '04:00'
+      timezone: America/Kentucky/Louisville
+    groups:
+      # The auto-merge workflow matches on this name; rename both together.
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,9 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Smoke tests against a production build (`npm run build` first). Supabase is pointed at a
-// closed local port, so the site exercises its fallback content and treats everyone as
-// signed out. Build with the same env (see the e2e job in .github/workflows/node.js.yml).
+// Two projects, each against its own production build (see .github/workflows/node.js.yml):
+// - signed-out: `npm run build` first, with Supabase pointed at a closed local port, so the
+//   site exercises its fallback content and treats everyone as signed out.
+// - signed-in: started by e2e/signed-in.sh, which runs a local Supabase and builds against it.
 const PORT = 3100;
+
+const chromium = {
+  ...devices['Desktop Chrome'],
+  // Cloud sessions ship a Chromium that may not match this Playwright version.
+  launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+};
 
 export default defineConfig({
   testDir: 'e2e',
@@ -14,14 +21,10 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'off',
   },
-  projects: [{
-    name: 'chromium',
-    use: {
-      ...devices['Desktop Chrome'],
-      // Cloud sessions ship a Chromium that may not match this Playwright version.
-      launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
-    },
-  }],
+  projects: [
+    { name: 'signed-out', testMatch: 'smoke.spec.ts', use: chromium },
+    { name: 'signed-in', testMatch: 'signed-in.spec.ts', use: chromium },
+  ],
   webServer: {
     command: `npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
