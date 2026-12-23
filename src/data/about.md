@@ -1,6 +1,6 @@
 # Intro
 
-I'm a Technical Delivery Manager at Papa Johns, where I lead the engineering team that builds and maintains our delivery software. I graduated from the University of Kentucky, College of Engineering. I spend most of my time automating stuff with AI, and I'm super eager to keep diving into new systems, repos, and tech.
+I'm a Technical Delivery Manager at Evolutyz, contracted out to Papa Johns, where I lead the engineering team that builds and maintains their delivery software. I graduated from the University of Kentucky, College of Engineering. I spend most of my time automating stuff with AI, and I'm super eager to keep diving into new systems, repos, and tech.
 
 # Fun facts
 

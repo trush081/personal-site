@@ -44,7 +44,7 @@ const Index = async () => {
                 <h1>Automating stuff with AI.</h1>
                 <p>
                   Hi, I&apos;m Trenton. I lead the engineering team that builds and maintains delivery
-                  software at Papa Johns.
+                  software for Papa Johns.
                 </p>
               </div>
               <div className="home-photo">

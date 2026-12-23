@@ -8,9 +8,9 @@ export interface Position {
 
 const positions: Position[] = [
   {
-    company: 'Papa Johns',
-    position: 'Technical Delivery Manager',
-    link: 'https://www.papajohns.com/',
+    company: 'Evolutyz',
+    position: 'Technical Delivery Manager for Papa Johns',
+    link: 'https://www.evolutyz.com/',
     daterange: 'June 2026 - Present',
     points: [
       "Lead the engineering team that builds and maintains Papa Johns' delivery software",

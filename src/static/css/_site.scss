@@ -122,14 +122,6 @@
   font-size: 1.0625rem;
   padding: 1rem 0;
 
-  .container {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 2rem;
-    justify-content: space-between;
-  }
-
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -141,12 +133,6 @@
 
   li a {
     display: block;
-    padding: 0.625rem 0;
-  }
-
-  p {
-    color: var(--on-ink-muted);
-    font-size: 1rem;
     padding: 0.625rem 0;
   }
 }

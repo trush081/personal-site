@@ -14,7 +14,6 @@ const Footer = async () => {
             </li>
           ))}
         </ul>
-        <p>Originally based on a site by <a href="https://github.com/mldangelo/personal-site">Michael D&apos;Angelo</a></p>
       </div>
     </footer>
   );
